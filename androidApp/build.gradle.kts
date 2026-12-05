@@ -7,11 +7,15 @@ plugins {
 android {
 
     namespace = "com.stoyanvuchev.squircleshape.demo"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "com.stoyanvuchev.squircleshape.demo"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 37
         versionCode = 1
         versionName = "1.0.0"

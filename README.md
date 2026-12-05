@@ -1,7 +1,7 @@
 ![Squircle Shape](./readme_images/logo.svg)
 
 ![Maven Central Version](https://img.shields.io/maven-central/v/com.stoyanvuchev/squircle-shape)
-[![API](https://img.shields.io/badge/API-23%2B-brightgreen.svg?style=flat)](https://android-arsenal.com/api?level=23)
+[![API](https://img.shields.io/badge/API-24%2B-brightgreen.svg?style=flat)](https://android-arsenal.com/api?level=23)
 [![Last Commit](https://img.shields.io/github/last-commit/stoyan-vuchev/squircle-shape/stable.svg?style=flat&logo=github&logoColor=white)](https://github.com/stoyan-vuchev/squircle-shape/commits/stable)
 [![Issues](https://img.shields.io/github/issues-raw/stoyan-vuchev/squircle-shape.svg?style=flat&logo=github&logoColor=white)](https://github.com/stoyan-vuchev/squircle-shape/issues)
 [![As Seen In](https://img.shields.io/badge/As_Seen_In-jetc.dev_Newsletter_Issue_%23168-blue?logo=Jetpack+Compose&logoColor=white)](https://jetc.dev/issues/168.html)
@@ -17,7 +17,7 @@ This project maintains two long-lived branches:
 ### 🟢 [`stable`](https://github.com/stoyan-vuchev/squircle-shape/tree/stable)
 - Built with the latest **stable** Compose Multiplatform / Jetpack Compose versions.
 - Recommended for **production apps**.
-- Published versions follow semantic versioning (e.g. `5.4.0`).
+- Published versions follow semantic versioning (e.g. `5.5.0`).
 
 ### 🧪 [`experimental`](https://github.com/stoyan-vuchev/squircle-shape/tree/experimental)
 - Built with **alpha / beta / RC** Compose versions.
