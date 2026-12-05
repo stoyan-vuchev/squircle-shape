@@ -1,5 +1,4 @@
 import com.vanniktech.maven.publish.KotlinMultiplatform
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
     alias(libs.plugins.androidMultiplatformLibrary)
@@ -11,12 +10,17 @@ plugins {
 
 kotlin {
 
-    @OptIn(ExperimentalWasmDsl::class)
+    js { browser() }
+
     wasmJs { browser() }
 
     android {
-        compileSdk = 36
-        minSdk = 23
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 2
+            }
+        }
+        minSdk = 24
         namespace = "sv.lib.squircleshape"
         experimentalProperties["android.experimental.kmp.enableAndroidResources"] = true
     }
@@ -47,9 +51,7 @@ kotlin {
         val iosArm64Main by getting
         val iosSimulatorArm64Main by getting
         val iosMain by creating {
-            dependsOn(commonMain.get())
-            iosArm64Main.dependsOn(this)
-            iosSimulatorArm64Main.dependsOn(this)
+            dependencies { /* Leave empty for now. */ }
         }
 
         val desktopMain by getting {
@@ -65,7 +67,7 @@ mavenPublishing {
     coordinates(
         groupId = "com.stoyanvuchev",
         artifactId = "squircle-shape",
-        version = libs.versions.squircleShape.get().toString()
+        version = libs.versions.squircleShape.get()
     )
 
     pom {
@@ -109,4 +111,6 @@ mavenPublishing {
 
 }
 
-tasks.register("testClasses") {}
+tasks.register("testClasses") {
+    description = "Test classes task."
+}

@@ -1,5 +1,4 @@
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 
 plugins {
@@ -13,14 +12,13 @@ plugins {
 
 kotlin {
 
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         outputModuleName = "SquircleShapeApp"
         browser {
             commonWebpackConfig {
                 outputFileName = "SquircleShapeApp.js"
                 devServer = (devServer ?: KotlinWebpackConfig.DevServer()).apply {
-                    static(directory = project.rootDir.path + project.projectDir.path)
+                    static(directory = project.projectDir.path)
                 }
             }
         }
@@ -28,8 +26,12 @@ kotlin {
     }
 
     android {
-        compileSdk = 36
-        minSdk = 23
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 2
+            }
+        }
+        minSdk = 24
         namespace = "com.stoyanvuchev.squircleshape.app"
         experimentalProperties["android.experimental.kmp.enableAndroidResources"] = true
     }
@@ -74,6 +76,7 @@ kotlin {
                 implementation(libs.koin.compose)
                 implementation(libs.koin.compose.viewmodel)
                 implementation(libs.haze)
+                implementation(libs.haze.blur)
                 implementation(libs.landscapist.core)
                 implementation(libs.landscapist.image)
                 implementation(libs.serialization.json)
@@ -99,9 +102,6 @@ kotlin {
         val iosSimulatorArm64Main by getting
         val iosMain by creating {
             dependencies { implementation(libs.ktor.client.darwin) }
-            dependsOn(commonMain.get())
-            iosArm64Main.dependsOn(this)
-            iosSimulatorArm64Main.dependsOn(this)
         }
 
         wasmJsMain.dependencies {
