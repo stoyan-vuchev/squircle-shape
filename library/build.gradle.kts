@@ -1,5 +1,4 @@
 import com.vanniktech.maven.publish.KotlinMultiplatform
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
     alias(libs.plugins.androidMultiplatformLibrary)
@@ -13,12 +12,15 @@ kotlin {
 
     js { browser() }
 
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs { browser() }
 
     android {
-        compileSdk = 37
-        minSdk = 23
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 2
+            }
+        }
+        minSdk = 24
         namespace = "sv.lib.squircleshape"
         experimentalProperties["android.experimental.kmp.enableAndroidResources"] = true
     }

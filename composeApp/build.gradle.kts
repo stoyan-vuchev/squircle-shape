@@ -1,5 +1,4 @@
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 
 plugins {
@@ -13,7 +12,6 @@ plugins {
 
 kotlin {
 
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         outputModuleName = "SquircleShapeApp"
         browser {
@@ -28,8 +26,12 @@ kotlin {
     }
 
     android {
-        compileSdk = 37
-        minSdk = 23
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 2
+            }
+        }
+        minSdk = 24
         namespace = "com.stoyanvuchev.squircleshape.app"
         experimentalProperties["android.experimental.kmp.enableAndroidResources"] = true
     }
